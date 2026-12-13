@@ -1,0 +1,16 @@
+#!/bin/bash
+
+set -euC
+# set -o pipefail
+
+# exec 5>> /tmp/xmosh/shell-script-debug.out
+# BASH_XTRACEFD="5"
+# PS4='$LINENO: '
+# set -x
+
+if [ "${ANEKOS_FLOAT_ID:-}" = 'yazi' ]
+then
+  hyprctl eval "require('helpers').toggle('yazi')" > /dev/null
+else
+  ya emit quit
+fi

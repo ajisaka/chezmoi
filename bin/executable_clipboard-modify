@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+
+export LC_ALL=ja_JP.UTF-8
+
+if command -v logged-temp > /dev/null
+then
+  tmpfile=$(logged-temp clipboard-modify)
+else
+  tmpfile=$(mktemp)
+fi
+
+~/bin/clipboard-pull > "$tmpfile" ||:
+# nv --nofork "$tmpfile"
+if [ "$XDG_BACKEND" = wayland ]
+then
+  # 閉じるまで待つ。anekos-float-middle のウィンドウルールでフロート表示される
+  kitty -o confirm_os_window_close=0 --class anekos-float-middle nvim "$tmpfile"
+else
+  ~/bin/nv --nofork "$tmpfile"
+fi
+awk '
+  /[^[:space:]]/ {
+    if (started) printf "\n%s", pending
+    started = 1
+    printf "%s", $0
+    pending = ""
+    next
+  }
+  started { pending = pending "\n" }
+' "$tmpfile" | ~/bin/clipboard-push

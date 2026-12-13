@@ -1,0 +1,72 @@
+chezmoi:template:left-delimiter="[[[" right-delimiter=]]]
+
+[[[- if eq .chezmoi.os "linux" -]]]
+[".config/quickshell/hyprmenu"]
+type = "git-repo"
+url = "git@github.com:anekos/quickshell-hyprmenu.git"
+refreshPeriod = "168h"
+
+[".config/quickshell/timer"]
+type = "git-repo"
+url = "git@github.com:anekos/quickshell-timer.git"
+refreshPeriod = "168h"
+
+[".config/quickshell/launcher"]
+type = "git-repo"
+url = "git@github.com:anekos/quickshell-launcher.git"
+refreshPeriod = "168h"
+
+[".config/quickshell/overview"]
+type = "git-repo"
+url = "git@github.com:anekos/quickshell-overview.git"
+refreshPeriod = "168h"
+[".config/quickshell/overview".clone]
+args = ["--branch", "anekos"]
+[[[- end ]]]
+
+[[[- if eq .chezmoi.os "darwin" ]]]
+[[[- /* macSKK 用の SKK 辞書。Linux では nix の skkDictionaries が同じものを提供する */ -]]]
+[[[- $skkRev := "0a164e6b990c5eb5b59eb7d8789f08865dc2f644" ]]]
+[[[- $skkDir := "Library/Containers/net.mtgto.inputmethod.macSKK/Data/Documents/Dictionaries" ]]]
+[[[- $skkFiles := list
+      "SKK-JISYO.L"
+      "SKK-JISYO.jinmei"
+      "SKK-JISYO.fullname"
+      "SKK-JISYO.geo"
+      "SKK-JISYO.station"
+      "SKK-JISYO.propernoun"
+      "SKK-JISYO.emoji"
+      "SKK-JISYO.edict"
+      "SKK-JISYO.JIS2"
+      "SKK-JISYO.JIS2004"
+      "SKK-JISYO.JIS3_4"
+      "SKK-JISYO.itaiji"
+      "SKK-JISYO.itaiji.JIS3_4" ]]]
+[[[- range $f := $skkFiles ]]]
+
+["[[[ $skkDir ]]]/[[[ $f ]]]"]
+type = "file"
+url = "https://raw.githubusercontent.com/skk-dev/dict/[[[ $skkRev ]]]/[[[ $f ]]]"
+refreshPeriod = "2160h"
+[[[- end ]]]
+[[[- range $f := list "SKK-JISYO.zipcode" "SKK-JISYO.office.zipcode" ]]]
+
+["[[[ $skkDir ]]]/[[[ $f ]]]"]
+type = "file"
+url = "https://raw.githubusercontent.com/skk-dev/dict/[[[ $skkRev ]]]/zipcode/[[[ $f ]]]"
+refreshPeriod = "2160h"
+[[[- end ]]]
+
+# https://github.com/tokuhirom/jawiki-kana-kanji-dict/commits/master/
+["[[[ $skkDir ]]]/SKK-JISYO.jawiki"]
+type = "file"
+url = "https://raw.githubusercontent.com/tokuhirom/jawiki-kana-kanji-dict/78ec2eb2ffd13eb0e01e731cd451ef5b1fd2f94f/SKK-JISYO.jawiki"
+refreshPeriod = "2160h"
+[[[- if has .chezmoi.hostname .hosts.private ]]]
+
+["[[[ $skkDir ]]]/SKK-JISYO.hokuto"]
+type = "file"
+url = "https://file.anekos.com/SKK-JISYO.hokuto"
+refreshPeriod = "2160h"
+[[[- end ]]]
+[[[- end ]]]
